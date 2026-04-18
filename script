@@ -1,0 +1,26 @@
+-- Wait for game to load first (optional but recommended)
+if not game:IsLoaded() then
+    game.Loaded:Wait()
+end
+
+-- Game configurations
+local games = {
+    [142823291] = "https://plory-loader.vercel.app/files/v1/loaders/2820ac3e5550ab3a37fa146ff3edba18", -- MM2
+    [8481844229] = "https://plory-loader.vercel.app/files/v1/loaders/5d95ec51a8e4a0a06a5727792f368f77"  -- Berry Avenue
+}
+
+-- Check and load
+local url = games[game.PlaceId]
+if url then
+    local success, errorMsg = pcall(function()
+        loadstring(game:HttpGet(url))()
+    end)
+    
+    if success then
+        print("Script loaded successfully for PlaceId: " .. game.PlaceId)
+    else
+        warn("Failed to load script: " .. tostring(errorMsg))
+    end
+else
+    warn("This game is not supported. PlaceId: " .. game.PlaceId)
+end
